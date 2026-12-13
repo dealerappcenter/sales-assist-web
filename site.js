@@ -23,6 +23,40 @@ if (preview) {
     const replay = preview.querySelector('.replay');
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
+    const examples = {
+        lead: {
+            vehicle: 'Silver SUV · Active lead',
+            note: 'Alex asked about the silver SUV and is free tomorrow afternoon. A time for the test drive is still open.',
+            assist: 'Offer Alex two test drive times tomorrow afternoon and ask which one works best.',
+            tools: 'Vehicle availability checked. The next step is to schedule Alex’s test drive.'
+        },
+        visit: {
+            vehicle: 'Blue sedan · Appointment set',
+            note: 'Jordan confirmed a test drive for tomorrow at 3 PM. A reminder is scheduled.',
+            assist: 'Have the blue sedan ready before 3 PM. Include the showroom entrance and parking directions in the reminder.',
+            tools: 'Appointment confirmed for tomorrow at 3 PM. The calendar and reminder are up to date.'
+        },
+        docs: {
+            vehicle: 'White crossover · Documents',
+            note: 'Casey uploaded a driver’s license through the secure link. The verified ID is in the digital deal jacket.',
+            assist: 'Confirm receipt with Casey and check the deal jacket for any remaining documents before the F&I handoff.',
+            tools: 'ID scan complete. Open the deal jacket in your CRM to check for insurance and signatures.'
+        }
+    };
+    const search = document.querySelector('.buyers input');
+    const views = preview.querySelectorAll('.channels button, .tools');
+    const info = preview.querySelector('#sample-info');
+    const messages = preview.querySelector('#messages');
+    let example = examples.lead;
+
+    search.addEventListener('input', () => {
+        const query = search.value.trim().toLowerCase();
+        choices.forEach(button => {
+            button.hidden = !button.textContent.toLowerCase().includes(query);
+        });
+        document.querySelector('.buyers [role="status"]').hidden = [...choices].some(button => !button.hidden);
+    });
+
     // Keep the first message intact for screen readers while animating its visual copy.
     preview.querySelectorAll('.conversation p:first-child').forEach(message => {
         const original = document.createElement('span');
@@ -40,7 +74,7 @@ if (preview) {
     });
 
     function play() {
-        if (!motion.matches) return;
+        if (!motion.matches || messages.hidden) return;
         preview.classList.remove('playing');
         // Flush the previous animation so replay also works mid-conversation.
         void preview.offsetWidth;
@@ -56,6 +90,20 @@ if (preview) {
     });
     observer.observe(preview);
 
+    function showView(view) {
+        views.forEach(button => button.setAttribute('aria-pressed', String(button === view)));
+        messages.hidden = view.getAttribute('aria-controls') !== 'messages';
+        info.hidden = !messages.hidden;
+        if (messages.hidden) {
+            info.querySelector('h3').textContent = view.textContent;
+            info.querySelector('p').textContent = example[view.dataset.field];
+        } else {
+            play();
+        }
+    }
+
+    views.forEach(view => view.addEventListener('click', () => showView(view)));
+
     choices.forEach(choice => {
         choice.addEventListener('click', () => {
             choices.forEach(button => {
@@ -63,7 +111,10 @@ if (preview) {
                 button.setAttribute('aria-pressed', String(selected));
                 document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
             });
-            play();
+            example = examples[choice.getAttribute('aria-controls')];
+            preview.querySelector('#buyer').textContent = choice.querySelector('b').textContent;
+            preview.querySelector('#vehicle').textContent = example.vehicle;
+            showView(preview.querySelector('[aria-controls="messages"]'));
         });
     });
     replay.addEventListener('click', play);

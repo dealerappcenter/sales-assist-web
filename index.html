@@ -68,35 +68,66 @@
     <section class="wrap section" id="dual-product">
         <div class="label">How it works</div>
         <h2>See Sally in action.</h2>
-        <div class="demo">
-            <div class="choices" role="group" aria-label="Choose a sample workflow">
-                <button aria-pressed="true" aria-controls="lead">Follow up with a lead<small>Sally answers questions and checks buyer intent.</small></button>
-                <button aria-pressed="false" aria-controls="visit">Book a test drive<small>Confirm a time and schedule a reminder.</small></button>
-                <button aria-pressed="false" aria-controls="docs">Collect documents<small>Save a verified ID to the digital deal jacket.</small></button>
+        <p>Choose a buyer to explore the SalesAssist extension inside your CRM.</p>
+        <div class="demo" id="crm">
+            <div class="inbox-bar">
+                <img src="sales.png" width="120" alt="SalesAssist">
+                <span>CRM Booster · Sample inbox</span>
+            </div>
+            <div class="buyers">
+                <input type="search" aria-label="Search sample customers" placeholder="Search customers…">
+                <div class="buyers-heading">Current <span>3 customers</span></div>
+                <div class="choices" role="group" aria-label="Choose a sample workflow">
+                    <button aria-pressed="true" aria-controls="lead">
+                        <span class="avatar">AM</span><span><b>Alex Morgan</b><small>Follow up with a lead</small></span>
+                    </button>
+                    <button aria-pressed="false" aria-controls="visit">
+                        <span class="avatar">JL</span><span><b>Jordan Lee</b><small>Book a test drive</small></span>
+                    </button>
+                    <button aria-pressed="false" aria-controls="docs">
+                        <span class="avatar">CS</span><span><b>Casey Silva</b><small>Collect documents</small></span>
+                    </button>
+                </div>
+                <div role="status" hidden>No matches. Try a different name.</div>
             </div>
             <div class="preview">
-                <b><img src="logo.svg" width="29" alt=""> Sally AI</b><small>Sample conversation</small>
-                <button class="replay" type="button" aria-label="Replay conversation" title="Replay conversation" hidden>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
-                </button>
-                <div class="conversation" id="lead">
-                    <p>Is the silver SUV still available?</p>
-                    <p>Yes, it’s here. Would you like to take it for a test drive?</p>
-                    <p>Sure. I’m free tomorrow afternoon.</p>
-                    <strong>Buyer interest saved in CRM</strong>
+                <div class="customer">
+                    <div><b id="buyer">Alex Morgan</b><span id="vehicle">Silver SUV · Active lead</span></div>
+                    <button class="tools" aria-pressed="false" aria-controls="sample-info" data-field="tools">Tools</button>
                 </div>
-                <div class="conversation" id="visit" hidden>
-                    <p>Could I come by around 3?</p>
-                    <p>We have 3 PM open tomorrow. Shall I reserve it for you?</p>
-                    <p>Yes, that works for me.</p>
-                    <strong>Test drive booked · Reminder scheduled</strong>
+                <div class="channels" role="group" aria-label="Choose a sample view">
+                    <button aria-pressed="true" aria-controls="messages">SMS</button>
+                    <button aria-pressed="false" aria-controls="sample-info" data-field="note">Notes</button>
+                    <button aria-pressed="false" aria-controls="sample-info" data-field="assist">✦ AI Assist</button>
                 </div>
-                <div class="conversation" id="docs" hidden>
-                    <p>I can send over my driver’s license now.</p>
-                    <p>Great. I’ve sent you a secure upload link. You can use your phone to scan it.</p>
-                    <p>Just uploaded it!</p>
-                    <strong>ID verified · Added to deal jacket</strong>
+                <div id="messages">
+                    <button class="replay" type="button" aria-label="Replay conversation" title="Replay conversation" hidden>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+                    </button>
+                    <div class="conversation" id="lead">
+                        <p>Is the silver SUV still available?</p>
+                        <p>Yes, it’s here. Would you like to take it for a test drive?</p>
+                        <p>Sure. I’m free tomorrow afternoon.</p>
+                        <strong>Buyer interest saved in CRM</strong>
+                    </div>
+                    <div class="conversation" id="visit" hidden>
+                        <p>Could I come by around 3?</p>
+                        <p>We have 3 PM open tomorrow. Shall I reserve it for you?</p>
+                        <p>Yes, that works for me.</p>
+                        <strong>Test drive booked · Reminder scheduled</strong>
+                    </div>
+                    <div class="conversation" id="docs" hidden>
+                        <p>I can send over my driver’s license now.</p>
+                        <p>Great. I’ve sent you a secure upload link. You can use your phone to scan it.</p>
+                        <p>Just uploaded it!</p>
+                        <strong>ID verified · Added to deal jacket</strong>
+                    </div>
                 </div>
+                <div id="sample-info" aria-live="polite" hidden>
+                    <h3></h3>
+                    <p></p>
+                </div>
+                <div class="sally-mode"><img src="logo.svg" width="24" alt="">Sally handles everything</div>
             </div>
         </div>
     </section>
