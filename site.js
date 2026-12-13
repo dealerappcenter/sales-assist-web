@@ -26,6 +26,7 @@ if (preview) {
     const examples = {
         lead: {
             completed: new Set(['interest']),
+            buyer: 'Alex', coBuyer: 'Jamie',
             vehicle: 'Silver SUV · Active lead',
             note: 'Alex asked about the silver SUV and is free tomorrow afternoon. A time for the test drive is still open.',
             assist: 'Offer Alex two test drive times tomorrow afternoon and ask which one works best.',
@@ -33,17 +34,19 @@ if (preview) {
         },
         visit: {
             completed: new Set(['interest', 'appointment']),
+            buyer: 'Jordan', coBuyer: 'Riley',
             vehicle: 'Blue sedan · Appointment set',
             note: 'Jordan confirmed a test drive for tomorrow at 3 PM. A reminder is scheduled.',
             assist: 'Have the blue sedan ready before 3 PM. Include the showroom entrance and parking directions in the reminder.',
             tools: 'Appointment confirmed for tomorrow at 3 PM. The calendar and reminder are up to date.'
         },
         docs: {
-            completed: new Set(['interest', 'appointment', 'id', 'trade', 'credit']),
+            completed: new Set(['interest', 'appointment', 'trade', 'credit']),
+            buyer: 'Casey', coBuyer: 'Taylor',
             vehicle: 'White crossover · Documents',
-            note: 'Casey uploaded a driver’s license through the secure link. The verified ID is in the digital deal jacket.',
-            assist: 'Confirm receipt with Casey and check the deal jacket for any remaining documents before the F&I handoff.',
-            tools: 'ID scan complete. Open the deal jacket in your CRM to check for insurance and signatures.'
+            note: 'Casey is ready to scan a driver’s license. Taylor is the co-buyer.',
+            assist: 'Send Casey a license verification link and Taylor a separate credit application.',
+            tools: 'Use the checklist to manage both requests. Each person gets a private link.'
         }
     };
     const search = document.querySelector('.buyers input');
@@ -53,27 +56,168 @@ if (preview) {
     let example = examples.lead;
 
     const checklist = document.querySelector('#dealer-checklist');
-    const steps = [...checklist.querySelectorAll('input')];
+    const steps = [...checklist.querySelectorAll('input, .request')];
     const progress = checklist.querySelector('progress');
+    const thread = preview.querySelector('#request-thread');
+    const exchange = thread.querySelector('.exchange');
+    const actions = thread.querySelector('.request-actions');
+    const shortcut = preview.querySelector('.chat-request');
+    const sms = preview.querySelector('[aria-controls="messages"]');
+    const requests = {
+        id: {
+            person: 'buyer',
+            title: 'License verification',
+            ask: 'please use this secure link to scan your driver’s license.',
+            reminder: 'we still need your license scan. Can you upload it now using your secure link?',
+            file: 'Driver’s license · Front and back',
+            reply: 'I’ve uploaded both sides of my license.',
+            receipt: 'Your license is verified. You’re all set for this step.',
+            result: 'ID verified and saved to the deal jacket'
+        },
+        joint: {
+            person: 'coBuyer',
+            title: 'Co-buyer credit application',
+            ask: 'as the co-buyer, please complete your own credit application using this private link.',
+            reminder: 'we still need your co-buyer application. Please finish it using your private link.',
+            file: 'Credit application · Ready for review',
+            reply: 'I’ve submitted my application.',
+            receipt: 'We received your application. Our finance team will review it and follow up.',
+            result: 'Co-buyer application received for review'
+        }
+    };
     progress.max = steps.length;
+
+    function resetDeal(deal) {
+        deal.initial ??= new Set(deal.completed);
+        deal.completed = new Set(deal.initial);
+        deal.requests = {};
+        deal.reminded = new Set();
+    }
+    Object.values(examples).forEach(resetDeal);
+
+    function nextStep() {
+        const next = steps.find(step => !example.completed.has(step.dataset.task || step.value));
+        if (!next) return 'All steps complete';
+        if (!next.dataset.task) return 'Up next · ' + next.labels[0].textContent;
+        const key = next.dataset.task;
+        const person = example[requests[key].person];
+        return (example.requests[key] ? 'Waiting for ' : 'Request from ') + person + ' · ' + requests[key].title;
+    }
 
     function updateChecklist() {
         steps.forEach(step => {
-            step.checked = example.completed.has(step.value);
+            const key = step.dataset.task;
+            if (!key) {
+                step.checked = example.completed.has(step.value);
+                return;
+            }
+            const state = example.requests[key];
+            const person = example[requests[key].person];
+            const status = { sent: 'Waiting', reminded: 'Reminded', done: key === 'id' ? 'Verified' : 'Received' };
+            step.dataset.state = state || 'ready';
+            step.querySelector('small').textContent = state ? status[state] + ' · ' + person : 'Send request to ' + person + ' →';
         });
+        const pending = Object.keys(requests).find(key => !example.completed.has(key));
+        const target = pending || 'id';
+        shortcut.dataset.task = target;
+        shortcut.textContent = pending
+            ? (example.requests[target] ? 'View pending request · ' : 'Send request · ') + requests[target].title + ' →'
+            : 'View verified license exchange →';
+        const docs = examples.docs;
+        preview.querySelector('#docs strong').textContent = docs.completed.has('id')
+            ? 'ID verified · Added to deal jacket'
+            : docs.requests.id ? 'Waiting for Casey’s license scan' : 'Buyer ready for license verification';
         progress.value = example.completed.size;
         checklist.querySelector('#completed').textContent = progress.value + ' / ' + steps.length;
-        const next = steps.find(step => !step.checked);
-        checklist.querySelector('.dealer-next').textContent = next
-            ? 'Up next · ' + next.labels[0].textContent
-            : 'All steps complete';
+        checklist.querySelector('.dealer-next').textContent = nextStep();
     }
 
-    steps.forEach(step => step.addEventListener('change', () => {
-        if (step.checked) example.completed.add(step.value);
-        else example.completed.delete(step.value);
+    function addLine(style, sender, text) {
+        const line = document.createElement('div');
+        line.className = style;
+        const label = document.createElement('b');
+        label.textContent = sender;
+        line.append(label, text);
+        exchange.append(line);
+    }
+
+    function action(label, handler) {
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.addEventListener('click', handler);
+        actions.append(button);
+    }
+
+    // Only local demo state changes. Each recipient has a separate conversation.
+    function openRequest(key, state = example.requests[key] || 'sent') {
+        example.requests[key] = state;
+        const task = requests[key];
+        const name = example[task.person];
+        const role = key === 'id' ? 'Buyer' : 'Co-buyer';
+        if (state === 'done') example.completed.add(key);
         updateChecklist();
-    }));
+        preview.classList.remove('playing');
+        messages.hidden = info.hidden = true;
+        thread.hidden = false;
+        views.forEach(view => view.setAttribute('aria-pressed', 'false'));
+        preview.querySelector('#buyer').textContent = name + ' · ' + role;
+        preview.querySelector('#vehicle').textContent = task.title;
+        exchange.replaceChildren();
+        actions.replaceChildren();
+        addLine('outgoing', 'Sally → ' + name, 'Hi ' + name + ', ' + task.ask);
+        if (example.reminded.has(key)) {
+            addLine('outgoing', 'Sally · Reminder', name + ', ' + task.reminder);
+        }
+        if (state === 'done') {
+            addLine('incoming', name, task.reply);
+            let receipt = 'Thanks, ' + name + '! ' + task.receipt;
+            if (key === 'id' && !example.completed.has('insurance')) {
+                receipt += ' Please have your proof of insurance ready for the dealership.';
+            }
+            addLine('outgoing', 'Sally', receipt);
+            addLine('notice', 'Dealer notified · ' + example.buyer + '’s deal', task.result + '. ' + nextStep());
+            const other = key === 'id' ? 'joint' : 'id';
+            if (!example.completed.has(other)) {
+                action((example.requests[other] ? 'View ' : 'Send ') + requests[other].title.toLowerCase(), () => openRequest(other));
+            }
+            action('View conversation', () => showView(sms));
+        } else {
+            addLine('sample-form', name + '’s secure link · Simulation', task.file);
+            action('Submit as ' + name, () => openRequest(key, 'done'));
+            if (state === 'sent') {
+                action('Remind ' + name, () => {
+                    example.reminded.add(key);
+                    openRequest(key, 'reminded');
+                });
+            }
+        }
+        actions.firstElementChild.focus({ preventScroll: true });
+        if (thread.getBoundingClientRect().top < 90 || actions.getBoundingClientRect().bottom > innerHeight) {
+            preview.scrollIntoView({ block: 'start' });
+        }
+    }
+
+    shortcut.addEventListener('click', () => openRequest(shortcut.dataset.task));
+    steps.forEach(step => {
+        if (step.dataset.task) {
+            step.addEventListener('click', () => openRequest(step.dataset.task));
+        } else {
+            step.addEventListener('change', () => {
+                if (step.checked) example.completed.add(step.value);
+                else example.completed.delete(step.value);
+                updateChecklist();
+            });
+        }
+    });
+    checklist.querySelector('.reset-deal').addEventListener('click', () => {
+        resetDeal(example);
+        updateChecklist();
+        showView(sms);
+    });
+    thread.querySelector('.back-chat').addEventListener('click', () => {
+        showView(sms);
+        sms.focus();
+    });
     updateChecklist();
 
     search.addEventListener('input', () => {
@@ -118,12 +262,33 @@ if (preview) {
     observer.observe(preview);
 
     function showView(view) {
+        thread.hidden = true;
+        preview.querySelector('#buyer').textContent = document.querySelector('.choices [aria-pressed=true] b').textContent;
+        preview.querySelector('#vehicle').textContent = example.vehicle;
         views.forEach(button => button.setAttribute('aria-pressed', String(button === view)));
         messages.hidden = view.getAttribute('aria-controls') !== 'messages';
         info.hidden = !messages.hidden;
         if (messages.hidden) {
             info.querySelector('h3').textContent = view.textContent;
-            info.querySelector('p').textContent = example[view.dataset.field];
+            const updates = Object.entries(example.requests).map(([key, state]) => {
+                const task = requests[key];
+                const person = example[task.person];
+                if (state === 'done') return person + ' · ' + task.result + '.';
+                return task.title + ' · ' + (state === 'sent' ? 'Sent to ' : 'Reminder sent to ') + person + '.';
+            });
+            let detail = example[view.dataset.field];
+            if (updates.length) {
+                const waiting = Object.keys(example.requests).filter(key => !example.completed.has(key));
+                const reminders = waiting.map(key => 'Remind ' + example[requests[key].person]
+                    + ' about the ' + requests[key].title.toLowerCase() + '.');
+                const content = {
+                    note: updates.join(' '),
+                    assist: [...reminders, nextStep()].join(' '),
+                    tools: 'Open a checklist request to review its messages and submission status. ' + nextStep()
+                };
+                detail = content[view.dataset.field];
+            }
+            info.querySelector('p').textContent = detail;
         } else {
             play();
         }
@@ -140,9 +305,7 @@ if (preview) {
             });
             example = examples[choice.getAttribute('aria-controls')];
             updateChecklist();
-            preview.querySelector('#buyer').textContent = choice.querySelector('b').textContent;
-            preview.querySelector('#vehicle').textContent = example.vehicle;
-            showView(preview.querySelector('[aria-controls="messages"]'));
+            showView(sms);
         });
     });
     replay.addEventListener('click', play);

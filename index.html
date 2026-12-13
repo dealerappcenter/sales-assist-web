@@ -68,11 +68,11 @@
     <section class="wrap section" id="dual-product">
         <div class="label">How it works</div>
         <h2>See Sally in action.</h2>
-        <p>Choose a buyer, follow the conversation, and check off each step in the dealer checklist.</p>
+        <p>Send a license request or a co-buyer credit application from the checklist. Try a reminder, then submit as the customer to see what your team receives.</p>
         <div class="demo" id="crm">
             <div class="inbox-bar">
                 <img src="sales.png" width="120" alt="SalesAssist">
-                <span>CRM Booster · Sample inbox</span>
+                <span>Sample inbox · No real messages</span>
             </div>
             <div class="buyers">
                 <input type="search" aria-label="Search sample customers" placeholder="Search customers…">
@@ -118,10 +118,16 @@
                     </div>
                     <div class="conversation" id="docs" hidden>
                         <p>I can send over my driver’s license now.</p>
-                        <p>Great. I’ve sent you a secure upload link. You can use your phone to scan it.</p>
-                        <p>Just uploaded it!</p>
-                        <strong>ID verified · Added to deal jacket</strong>
+                        <p>I’ll send you a secure link so you can scan it on your phone.</p>
+                        <p>Perfect, I have my phone ready.</p>
+                        <strong>Buyer ready for license verification</strong>
                     </div>
+                    <button class="chat-request" aria-controls="request-thread"></button>
+                </div>
+                <div id="request-thread" hidden>
+                    <button class="back-chat">← Back to conversation</button>
+                    <div class="exchange" aria-live="polite"></div>
+                    <div class="request-actions"></div>
                 </div>
                 <div id="sample-info" aria-live="polite" hidden>
                     <h3></h3>
@@ -138,14 +144,20 @@
                 <div class="deal-steps">
                     <label><input type="checkbox" value="interest">Confirm buyer interest</label>
                     <label><input type="checkbox" value="appointment">Book test drive</label>
-                    <label><input type="checkbox" value="id">Verify driver’s license</label>
+                    <button class="request" data-task="id" aria-controls="request-thread">
+                        <b>Driver’s license verification</b><small></small>
+                    </button>
                     <label><input type="checkbox" value="trade">Appraise trade-in</label>
-                    <label><input type="checkbox" value="credit">Collect credit application</label>
+                    <label><input type="checkbox" value="credit">Collect buyer credit application</label>
+                    <button class="request" data-task="joint" aria-controls="request-thread">
+                        <b>Co-buyer credit application</b><small></small>
+                    </button>
                     <label><input type="checkbox" value="insurance">Verify insurance</label>
                     <label><input type="checkbox" value="sign">Collect e-signatures</label>
                     <label><input type="checkbox" value="handoff">Send deal jacket to F&amp;I</label>
                 </div>
                 <div class="dealer-next" role="status"></div>
+                <button class="reset-deal">Reset sample deal</button>
             </section>
         </div>
     </section>
