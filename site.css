@@ -294,3 +294,42 @@ footer small { grid-column:1/-1; border-top:1px solid var(--line); padding-top:2
     .compact .exchange { gap:6px; line-height:1.35 }
     .compact .exchange div { max-width:96%; padding:8px 10px }
 }
+
+.language { font-size:14px; font-weight:600; padding:10px 0 }
+.language b { display:none }
+html[lang=es] .hero h1 { font-size:min(7vw,114px) }
+html[lang=es] .channels button { padding-inline:9px }
+html[lang=es] .dealer-title h3 { max-width:78% }
+@media(max-width:1120px) {
+    .language span { display:none }
+    .language b { display:inline }
+    .actions { gap:15px; font-size:14px }
+}
+@media(max-width:1000px) {
+    .language { margin-left:auto; padding-inline:12px }
+    .bar .language + .button { margin-left:0 }
+}
+@media(max-width:760px) {
+    html[lang=es] .hero h1 { font-size:15vw }
+    .actions { flex-wrap:wrap; gap:14px }
+    .actions a { gap:5px; font-size:13px }
+    .actions .button { padding:13px 15px; gap:8px; font-size:13px }
+    html[lang=es] .tools { padding:6px 9px; font-size:13px }
+    html[lang=es] .channels button { padding-inline:5px; font-size:13px }
+}
+@media(max-width:390px) {
+    .bar img { width:105px }
+    .language { padding-inline:8px; font-size:13px }
+    .bar .button { padding:9px 12px; gap:5px }
+    .actions .button span { display:none }
+    .actions { gap:10px }
+}
+@media(max-width:350px) {
+    .bar .button span { display:none }
+    .bar img { width:96px }
+    .actions .button { padding-inline:12px }
+}
+@media(min-width:1001px) and (max-width:1120px) {
+    .bar nav { gap:18px; font-size:14px }
+    .bar .button { padding-inline:18px; gap:12px }
+}
