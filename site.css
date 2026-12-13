@@ -54,7 +54,7 @@ p { color: var(--muted); font-size: 18px }
 h2 { font-size: clamp(40px,4.2vw,68px); line-height: 1.04; letter-spacing: -.049em; font-weight: 550 }
 .split { display:grid; grid-template-columns: 42% 51%; justify-content: space-between; gap: 40px 0 }
 .demo {
-    display:grid; grid-template-columns:32% 1fr; margin-top:38px; overflow:hidden;
+    display:grid; grid-template-columns:26% 1fr 27%; margin-top:38px; overflow:hidden;
     border:1px solid var(--line); border-radius:18px; box-shadow:0 20px 60px #3a2d1712;
     font-size:15px;
 }
@@ -89,6 +89,27 @@ h2 { font-size: clamp(40px,4.2vw,68px); line-height: 1.04; letter-spacing: -.049
 .conversation p:nth-child(2) { margin-left:auto; background:#ffdabf; border-radius:18px 18px 3px }
 .preview strong { display:block; border-top:1px solid var(--line); padding-top:18px; font-size:14px }
 .preview strong::before { content:"✓"; color:#267746; margin-right:10px }
+.dealer { padding:22px; border-left:1px solid var(--line); font-size:14px }
+.dealer-title, .deal-steps label { display:flex; align-items:center; gap:10px }
+.dealer-title { justify-content:space-between }
+.dealer-title h3 { margin:0; font-size:17px; letter-spacing:-.03em }
+#completed { color:var(--muted); font-variant-numeric:tabular-nums }
+.dealer progress { display:block; appearance:none; width:100%; height:6px; margin:16px 0; border:none; border-radius:8px; overflow:hidden; background:#eeeae5 }
+.dealer progress::-webkit-progress-bar { background:#eeeae5 }
+.dealer progress::-webkit-progress-value { background:var(--orange) }
+.dealer progress::-moz-progress-bar { background:var(--orange) }
+.deal-steps label { cursor:pointer; min-height:44px; line-height:1.3 }
+.deal-steps label:hover { color:#aa390a }
+.deal-steps input { margin:0; width:18px; height:18px; flex:none; accent-color:#23764e; cursor:pointer }
+.dealer-next { border-top:1px solid var(--line); padding-top:16px; margin-top:12px; font-weight:600; color:#a63708 }
+@media(min-width:761px) and (max-width:1120px) {
+    .demo { grid-template-columns:32% 1fr }
+    .dealer { grid-column:1/-1 }
+    .deal-steps { display:grid; grid-template-columns:1fr 1fr; gap:0 20px }
+}
+@media(max-width:1120px) {
+    .dealer { border-left:0; border-top:1px solid var(--line); padding:18px }
+}
 .tint { background: #faf5ed }
 details { border-top: 1px solid var(--line) }
 details:last-child { border-bottom: 1px solid var(--line) }

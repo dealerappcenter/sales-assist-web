@@ -25,18 +25,21 @@ if (preview) {
 
     const examples = {
         lead: {
+            completed: new Set(['interest']),
             vehicle: 'Silver SUV · Active lead',
             note: 'Alex asked about the silver SUV and is free tomorrow afternoon. A time for the test drive is still open.',
             assist: 'Offer Alex two test drive times tomorrow afternoon and ask which one works best.',
             tools: 'Vehicle availability checked. The next step is to schedule Alex’s test drive.'
         },
         visit: {
+            completed: new Set(['interest', 'appointment']),
             vehicle: 'Blue sedan · Appointment set',
             note: 'Jordan confirmed a test drive for tomorrow at 3 PM. A reminder is scheduled.',
             assist: 'Have the blue sedan ready before 3 PM. Include the showroom entrance and parking directions in the reminder.',
             tools: 'Appointment confirmed for tomorrow at 3 PM. The calendar and reminder are up to date.'
         },
         docs: {
+            completed: new Set(['interest', 'appointment', 'id', 'trade', 'credit']),
             vehicle: 'White crossover · Documents',
             note: 'Casey uploaded a driver’s license through the secure link. The verified ID is in the digital deal jacket.',
             assist: 'Confirm receipt with Casey and check the deal jacket for any remaining documents before the F&I handoff.',
@@ -48,6 +51,30 @@ if (preview) {
     const info = preview.querySelector('#sample-info');
     const messages = preview.querySelector('#messages');
     let example = examples.lead;
+
+    const checklist = document.querySelector('#dealer-checklist');
+    const steps = [...checklist.querySelectorAll('input')];
+    const progress = checklist.querySelector('progress');
+    progress.max = steps.length;
+
+    function updateChecklist() {
+        steps.forEach(step => {
+            step.checked = example.completed.has(step.value);
+        });
+        progress.value = example.completed.size;
+        checklist.querySelector('#completed').textContent = progress.value + ' / ' + steps.length;
+        const next = steps.find(step => !step.checked);
+        checklist.querySelector('.dealer-next').textContent = next
+            ? 'Up next · ' + next.labels[0].textContent
+            : 'All steps complete';
+    }
+
+    steps.forEach(step => step.addEventListener('change', () => {
+        if (step.checked) example.completed.add(step.value);
+        else example.completed.delete(step.value);
+        updateChecklist();
+    }));
+    updateChecklist();
 
     search.addEventListener('input', () => {
         const query = search.value.trim().toLowerCase();
@@ -112,6 +139,7 @@ if (preview) {
                 document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
             });
             example = examples[choice.getAttribute('aria-controls')];
+            updateChecklist();
             preview.querySelector('#buyer').textContent = choice.querySelector('b').textContent;
             preview.querySelector('#vehicle').textContent = example.vehicle;
             showView(preview.querySelector('[aria-controls="messages"]'));

@@ -68,7 +68,7 @@
     <section class="wrap section" id="dual-product">
         <div class="label">How it works</div>
         <h2>See Sally in action.</h2>
-        <p>Choose a buyer to explore the SalesAssist extension inside your CRM.</p>
+        <p>Choose a buyer, follow the conversation, and check off each step in the dealer checklist.</p>
         <div class="demo" id="crm">
             <div class="inbox-bar">
                 <img src="sales.png" width="120" alt="SalesAssist">
@@ -129,6 +129,24 @@
                 </div>
                 <div class="sally-mode"><img src="logo.svg" width="24" alt="">Sally handles everything</div>
             </div>
+            <section class="dealer" id="dealer-checklist" aria-labelledby="dealer-heading">
+                <div class="dealer-title">
+                    <h3 id="dealer-heading">Dealer checklist</h3>
+                    <span id="completed"></span>
+                </div>
+                <progress aria-labelledby="dealer-heading"></progress>
+                <div class="deal-steps">
+                    <label><input type="checkbox" value="interest">Confirm buyer interest</label>
+                    <label><input type="checkbox" value="appointment">Book test drive</label>
+                    <label><input type="checkbox" value="id">Verify driver’s license</label>
+                    <label><input type="checkbox" value="trade">Appraise trade-in</label>
+                    <label><input type="checkbox" value="credit">Collect credit application</label>
+                    <label><input type="checkbox" value="insurance">Verify insurance</label>
+                    <label><input type="checkbox" value="sign">Collect e-signatures</label>
+                    <label><input type="checkbox" value="handoff">Send deal jacket to F&amp;I</label>
+                </div>
+                <div class="dealer-next" role="status"></div>
+            </section>
         </div>
     </section>
     <section id="features" class="tint">
