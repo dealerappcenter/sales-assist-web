@@ -74,21 +74,24 @@
                 <button aria-pressed="false" aria-controls="visit">Book a test drive<small>Confirm a time and schedule a reminder.</small></button>
                 <button aria-pressed="false" aria-controls="docs">Collect documents<small>Save a verified ID to the digital deal jacket.</small></button>
             </div>
-            <div class="preview" aria-live="polite">
+            <div class="preview">
                 <b><img src="logo.svg" width="29" alt=""> Sally AI</b><small>Sample conversation</small>
-                <div id="lead">
+                <button class="replay" type="button" aria-label="Replay conversation" title="Replay conversation" hidden>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+                </button>
+                <div class="conversation" id="lead">
                     <p>Is the silver SUV still available?</p>
                     <p>Yes, it’s here. Would you like to take it for a test drive?</p>
                     <p>Sure. I’m free tomorrow afternoon.</p>
                     <strong>Buyer interest saved in CRM</strong>
                 </div>
-                <div id="visit" hidden>
+                <div class="conversation" id="visit" hidden>
                     <p>Could I come by around 3?</p>
                     <p>We have 3 PM open tomorrow. Shall I reserve it for you?</p>
                     <p>Yes, that works for me.</p>
                     <strong>Test drive booked · Reminder scheduled</strong>
                 </div>
-                <div id="docs" hidden>
+                <div class="conversation" id="docs" hidden>
                     <p>I can send over my driver’s license now.</p>
                     <p>Great. I’ve sent you a secure upload link. You can use your phone to scan it.</p>
                     <p>Just uploaded it!</p>
