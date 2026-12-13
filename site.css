@@ -274,3 +274,23 @@ footer small { grid-column:1/-1; border-top:1px solid var(--line); padding-top:2
 @media(prefers-reduced-motion:no-preference) {
     .playing .chat-request { animation:enter .4s 4s backwards }
 }
+
+.tour-bar { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:10px 22px; font-size:13px; color:#743514; background:#fff0e5 }
+#tour-control { flex:none; padding:7px 12px; border-radius:20px; background:white; color:var(--ink); font-weight:600 }
+#tour-control:hover { background:var(--ink); color:white }
+@media(max-width:760px) {
+    .tour-bar { padding:8px 12px; font-size:12px }
+}
+@media(prefers-reduced-motion:no-preference) {
+    .compact .exchange .incoming { animation:enter .35s backwards }
+    .compact .exchange .incoming + .outgoing { animation:enter .35s 1s backwards }
+    .compact .exchange .notice { animation:enter .35s 2s backwards }
+    .compact .exchange .outgoing:nth-child(2):has(+ .sample-form) { animation:enter .35s backwards }
+    .tour-paused *, .tour-paused *::before { animation-play-state:paused !important }
+}
+@media(max-width:760px) {
+    /* Keep the latest replies and dealer notice in view on narrow screens. */
+    .compact .exchange:has(.notice) > .outgoing:nth-child(-n+2) { display:none }
+    .compact .exchange { gap:6px; line-height:1.35 }
+    .compact .exchange div { max-width:96%; padding:8px 10px }
+}

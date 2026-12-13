@@ -149,7 +149,9 @@ if (preview) {
     }
 
     // Only local demo state changes. Each recipient has a separate conversation.
-    function openRequest(key, state = example.requests[key] || 'sent') {
+    function openRequest(key, state = example.requests[key] || 'sent', automatic = false) {
+        if (state === 'reminded') example.reminded.add(key);
+        thread.classList.toggle('compact', automatic);
         example.requests[key] = state;
         const task = requests[key];
         const name = example[task.person];
@@ -185,12 +187,10 @@ if (preview) {
             addLine('sample-form', name + '’s secure link · Simulation', task.file);
             action('Submit as ' + name, () => openRequest(key, 'done'));
             if (state === 'sent') {
-                action('Remind ' + name, () => {
-                    example.reminded.add(key);
-                    openRequest(key, 'reminded');
-                });
+                action('Remind ' + name, () => openRequest(key, 'reminded'));
             }
         }
+        if (automatic) return;
         actions.firstElementChild.focus({ preventScroll: true });
         if (thread.getBoundingClientRect().top < 90 || actions.getBoundingClientRect().bottom > innerHeight) {
             preview.scrollIntoView({ block: 'start' });
@@ -253,14 +253,6 @@ if (preview) {
         replay.hidden = false;
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-            observer.disconnect();
-            play();
-        }
-    });
-    observer.observe(preview);
-
     function showView(view) {
         thread.hidden = true;
         preview.querySelector('#buyer').textContent = document.querySelector('.choices [aria-pressed=true] b').textContent;
@@ -296,19 +288,121 @@ if (preview) {
 
     views.forEach(view => view.addEventListener('click', () => showView(view)));
 
-    choices.forEach(choice => {
-        choice.addEventListener('click', () => {
-            choices.forEach(button => {
-                const selected = choice === button;
-                button.setAttribute('aria-pressed', String(selected));
-                document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
-            });
-            example = examples[choice.getAttribute('aria-controls')];
-            updateChecklist();
-            showView(sms);
+    function selectBuyer(id) {
+        choices.forEach(button => {
+            const selected = id === button.getAttribute('aria-controls');
+            button.setAttribute('aria-pressed', String(selected));
+            document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
         });
+        example = examples[id];
+        updateChecklist();
+        showView(sms);
+    }
+
+    choices.forEach(choice => {
+        choice.addEventListener('click', () => selectBuyer(choice.getAttribute('aria-controls')));
     });
     replay.addEventListener('click', play);
+
+    // Use the same demo actions as manual play, without moving focus or scrolling.
+    const demo = document.querySelector('#crm');
+    const control = document.querySelector('#tour-control');
+    const stage = document.querySelector('#tour-stage');
+    const scenes = [
+        ['Lead follow-up', 5800, () => selectBuyer('lead')],
+        ['Test drive', 5800, () => selectBuyer('visit')],
+        ['Document collection', 5800, () => selectBuyer('docs')],
+        ['License request', 3400, () => openRequest('id', 'sent', true)],
+        ['Buyer reminder', 3200, () => openRequest('id', 'reminded', true)],
+        ['License verified', 6000, () => openRequest('id', 'done', true)],
+        ['Credit application', 3600, () => openRequest('joint', 'sent', true)],
+        ['Co-buyer reminder', 3400, () => openRequest('joint', 'reminded', true)],
+        ['Application received', 6000, () => openRequest('joint', 'done', true)]
+    ];
+    let touring = motion.matches;
+    let visible = false;
+    let paused = false;
+    let scene = -1;
+    let timer;
+    let deadline;
+    let remaining = 0;
+
+    function stopTour(finished = false) {
+        clearTimeout(timer);
+        timer = undefined;
+        touring = false;
+        preview.classList.remove('touring', 'tour-paused');
+        control.textContent = finished ? 'Replay demo' : 'Play demo';
+        stage.textContent = finished ? 'Demo complete' : 'Explore the inbox';
+    }
+
+    function advance() {
+        timer = undefined;
+        scene++;
+        if (scene === scenes.length) {
+            stopTour(true);
+            return;
+        }
+        const [title, duration, render] = scenes[scene];
+        stage.textContent = (scene + 1) + ' / ' + scenes.length + ' · ' + title;
+        render();
+        remaining = duration;
+        syncTour();
+    }
+
+    // Preserve the time left in the current scene when paused or out of view.
+    function syncTour() {
+        if (!touring) return;
+        const running = visible && !document.hidden && !paused;
+        control.textContent = paused ? 'Resume demo' : 'Pause demo';
+        preview.classList.toggle('tour-paused', !running);
+        if (!running && timer !== undefined) {
+            clearTimeout(timer);
+            timer = undefined;
+            remaining = Math.max(0, deadline - performance.now());
+        } else if (running && timer === undefined) {
+            preview.classList.add('touring');
+            deadline = performance.now() + remaining;
+            timer = setTimeout(advance, remaining);
+        }
+    }
+
+    control.addEventListener('click', () => {
+        if (touring) {
+            paused = !paused;
+        } else {
+            search.value = '';
+            choices.forEach(button => button.hidden = false);
+            document.querySelector('.buyers [role="status"]').hidden = true;
+            Object.values(examples).forEach(resetDeal);
+            scene = -1;
+            remaining = 0;
+            touring = true;
+            paused = false;
+        }
+        syncTour();
+    });
+
+    function takeOver(event) {
+        if (touring && !control.contains(event.target) && event.target.closest('button, input, label')) {
+            stopTour();
+        }
+    }
+    for (const event of ['pointerdown', 'focusin', 'click', 'input']) {
+        demo.addEventListener(event, takeOver, true);
+    }
+    const observer = new IntersectionObserver(entries => {
+        const entry = entries[entries.length - 1];
+        visible = entry.intersectionRatio >= 0.3;
+        syncTour();
+    }, { threshold: 0.3 });
+    observer.observe(preview);
+    document.addEventListener('visibilitychange', syncTour);
+    motion.addEventListener('change', () => {
+        if (!motion.matches) stopTour();
+    });
+    syncTour();
+
 }
 
 function showPlatform() {
