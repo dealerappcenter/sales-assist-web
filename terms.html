@@ -4,125 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms of Service | SalesAssist</title>
-    <link rel="icon" href="salesico.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        /* --- CSS VARIABLES --- */
-        :root {
-            --color-bg-main: #FFFFFF;
-            --color-bg-secondary: #F8FAFC;
-            --color-accent-orange: #F1621A;
-            --color-text-primary: #0F172A;
-            --color-text-secondary: #475569;
-            --color-border-light: #E2E8F0;
-        }
-
-        body {
-            background-color: var(--color-bg-main);
-            color: var(--color-text-primary);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-
-        /* --- VISUAL PATTERNS --- */
-        .bg-grid-pattern {
-            background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-        }
-
-        /* --- ANIMATED BLOBS --- */
-        @keyframes moveBlob {
-            0% { transform: translate(0px, 0px) scale(1); }
-            33% { transform: translate(30px, -50px) scale(1.1); }
-            66% { transform: translate(-20px, 20px) scale(0.9); }
-            100% { transform: translate(0px, 0px) scale(1); }
-        }
-        .blob {
-            position: absolute;
-            filter: blur(80px);
-            z-index: 0;
-            opacity: 0.4;
-            animation: moveBlob 10s infinite alternate;
-        }
-        .blob-orange { background: rgba(241, 98, 26, 0.3); width: 400px; height: 400px; border-radius: 50%; }
-        .blob-yellow { background: rgba(255, 215, 0, 0.2); width: 300px; height: 300px; border-radius: 50%; }
-        .blob-blue { background: rgba(59, 130, 246, 0.15); width: 350px; height: 350px; border-radius: 50%; }
-
-        .glass-panel { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
-        
-        .btn { transition: all 0.3s ease; }
-        .btn:hover { transform: translateY(-2px); }
-        
-        /* Mobile Menu Transition */
-        #mobile-menu { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
-        #mobile-menu.open { max-height: 400px; opacity: 1; }
-
-        /* Typography for Legal Text */
-        .legal-content h2 { font-size: 1.5rem; font-weight: 800; color: #0F172A; margin-top: 3rem; margin-bottom: 1rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.5rem; }
-        .legal-content h3 { font-size: 1.15rem; font-weight: 700; color: #334155; margin-top: 2rem; margin-bottom: 0.75rem; }
-        .legal-content p { color: #475569; margin-bottom: 1.25rem; line-height: 1.7; font-size: 0.95rem; }
-        .legal-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.25rem; color: #475569; }
-        .legal-content li { margin-bottom: 0.5rem; }
-        .legal-content strong { color: #1E293B; font-weight: 700; }
-        .legal-content a { color: #F1621A; text-decoration: underline; }
-        .legal-content a:hover { color: #c2410c; }
-        .legal-caps { text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; font-weight: bold; }
-    </style>
+    <link rel="icon" href="salesico.png">
+    <link rel="stylesheet" href="site.css">
+    <script defer src="site.js"></script>
 </head>
-<body class="bg-grid-pattern">
-
-    <nav class="fixed w-full z-50 top-0 glass-panel">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex items-center">
-                    <a href="index.html">
-                        <img src="sales.png" alt="SalesAssist Logo" class="h-8 w-auto">
-                    </a>
-                </div>
-                
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="index.html#dual-product" class="text-sm font-semibold text-slate-600 hover:text-[#F1621A] transition-colors">Products</a>
-                    <a href="index.html#features" class="text-sm font-semibold text-slate-600 hover:text-[#F1621A] transition-colors">Benefits</a>
-                    <a href="index.html#results" class="text-sm font-semibold text-slate-600 hover:text-[#F1621A] transition-colors">Results</a>
-                    <a href="index.html#about" class="text-sm font-semibold text-slate-600 hover:text-[#F1621A] transition-colors">About Us</a>
-                    <a href="https://calendly.com/salesasssit/30min" class="px-5 py-2.5 rounded-lg border-2 border-[#F1621A] text-[#F1621A] font-bold text-sm hover:bg-[#F1621A] hover:text-white transition-all">Book Demo</a>
-                </div>
-
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-[#F1621A] focus:outline-none">
-                        <i class="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100">
-            <div class="px-4 pt-2 pb-4 space-y-1 shadow-lg">
-                <a href="index.html#dual-product" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-[#F1621A] hover:bg-orange-50">Products</a>
-                <a href="index.html#features" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-[#F1621A] hover:bg-orange-50">Benefits</a>
-                <a href="index.html#results" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-[#F1621A] hover:bg-orange-50">Results</a>
-                <a href="index.html#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-[#F1621A] hover:bg-orange-50">About Us</a>
-                <a href="https://calendly.com/salesasssit/30min" class="block mt-4 px-5 py-3 rounded-lg bg-[#F1621A] text-white font-bold text-center">Book Demo</a>
-            </div>
-        </div>
-    </nav>
-
-    <section class="relative pt-32 pb-24 min-h-screen">
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-            <div class="blob blob-orange top-20 right-0"></div>
-            <div class="blob blob-blue bottom-0 left-20"></div>
-        </div>
-
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="bg-white border border-gray-200 rounded-3xl shadow-xl p-8 md:p-16 legal-content">
-                
-                <h1 class="text-3xl md:text-5xl font-black text-slate-900 mb-2">Subscription Terms of Service</h1>
+<body>
+<header>
+    <div class="wrap bar">
+        <a href="index.html"><img src="sales.png" width="152" alt="SalesAssist home"></a>
+        <nav id="links">
+            <a href="index.html#dual-product">How it works</a>
+            <a href="index.html#features">Benefits</a>
+            <a href="index.html#results">Results</a>
+            <a href="index.html#integrations">Integrations</a>
+            <a href="index.html#about">About us</a>
+        </nav>
+        <a class="button" href="https://calendly.com/salesasssit/30min">Book a demo <span aria-hidden="true">↗</span></a>
+        <button id="menu" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false"></button>
+    </div>
+</header>
+<main class="legal">
+    <h1 class="text-3xl md:text-5xl font-black text-slate-900 mb-2">Subscription Terms of Service</h1>
                 <p class="text-sm text-slate-400 font-mono mb-10">Effective day: 01 August 2021</p>
 
                 <p>This SalesAssist Terms of Service (the “Agreement”) is between you and SalesAssist, Inc. (“SalesAssist”). If you are agreeing to this Agreement both as an individual and/or on behalf of a specified business that sells products or services (“Business”), then “Customer” or “you” means your Business, and you are binding your Business to this Agreement.</p>
@@ -268,76 +170,15 @@
 
                 <h3>16.12. Counterparts</h3>
                 <p>This Agreement may be executed in counterparts, each of which will be deemed an original and all of which together will be considered one and the same agreement.</p>
-
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-slate-950 pt-20 pb-10 text-slate-400 border-t border-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
-                <div class="col-span-1">
-                    <div class="flex items-center mb-6">
-                        <img src="logo.svg" alt="SalesAssist Logo" class="h-8 w-auto mr-3">
-                        <span class="text-xl font-bold text-white">SalesAssist<span class="text-[#F1621A]">.</span></span>
-                    </div>
-                    <p class="text-sm leading-relaxed mb-6">AI assistance and process enforcement that make every Rep perform at their best.</p>
-                    <div class="space-y-3 text-sm">
-                        <div class="flex items-center"><i class="fas fa-phone-alt text-[#F1621A] w-5"></i><span>470-766-0783</span></div>
-                        <div class="flex items-center"><i class="fas fa-envelope text-[#F1621A] w-5"></i><a href="mailto:help@salesassist.io" class="hover:text-white transition-colors">help@salesassist.io</a></div>
-                        <div class="flex items-start"><i class="fas fa-map-marker-alt text-[#F1621A] w-5 mt-1"></i><span>Wilmington, DE 19808</span></div>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold mb-6">Product</h4>
-                    <ul class="space-y-4 text-sm">
-                        <li><a href="index.html#dual-product" class="hover:text-white transition-colors">Sally AI (AI Assistant)</a></li>
-                        <li><a href="index.html#platform" class="hover:text-white transition-colors">Platform (Process Execution)</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold mb-6">Legal</h4>
-                    <ul class="space-y-4 text-sm">
-                        <li><a href="privacy.html" class="hover:text-white transition-colors" target="_blank">Privacy</a></li>
-                        <li><a href="terms.html" class="hover:text-white transition-colors" target="_blank">Terms</a></li>
-                        <li><a href="security.html" class="hover:text-white transition-colors" target="_blank">Security Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="border-t border-slate-900 pt-8 flex justify-between items-center">
-                <p class="text-xs font-mono">© 2026 Shiplove, Inc. DBA SalesAssist</p>
-                <div class="flex space-x-6"><a href="https://www.linkedin.com/company/getsalesassist" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-linkedin text-xl"></i></a></div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Mobile Menu Elements
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            
-            if (menuBtn && mobileMenu) {
-                // 1. Toggle Menu when Button is clicked
-                menuBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
-                    if(!mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('open');
-                    } else {
-                        mobileMenu.classList.remove('open');
-                    }
-                });
-
-                // 2. NEW: Close Menu when a Link is clicked
-                const mobileLinks = mobileMenu.querySelectorAll('a');
-                mobileLinks.forEach(link => {
-                    link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
-                        mobileMenu.classList.remove('open');
-                    });
-                });
-            }
-        });
-    </script>
+</main>
+<footer>
+    <div class="wrap">
+        <div><img src="sales.png" width="148" alt="SalesAssist"><p>Wilmington, DE 19808</p></div>
+        <div><strong>Products</strong><a href="index.html#dual-product">Sally AI</a><a href="index.html#platform">SalesAssist Platform</a></div>
+        <div><strong>Contact</strong><a href="mailto:help@salesassist.io">help@salesassist.io</a><a href="tel:+14707660783">470-766-0783</a><a href="https://www.linkedin.com/company/getsalesassist">LinkedIn ↗</a></div>
+        <div><strong>Legal</strong><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security policy</a></div>
+        <small>© 2026 Shiplove, Inc. DBA SalesAssist</small>
+    </div>
+</footer>
 </body>
 </html>
