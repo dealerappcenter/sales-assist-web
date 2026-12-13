@@ -6,7 +6,17 @@ function toggleMenu(open) {
     nav.classList.toggle('open', open);
 }
 
-menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+menu.addEventListener('click', () => {
+    const opening = !nav.classList.contains('open');
+    toggleMenu(opening);
+    if (opening) nav.querySelector('a').focus({ preventScroll: true });
+});
+document.addEventListener('focusin', event => {
+    if (nav.classList.contains('open') && !nav.contains(event.target) && event.target !== menu) {
+        toggleMenu(false);
+    }
+});
+window.matchMedia('(max-width: 1000px)').addEventListener('change', () => toggleMenu(false));
 document.addEventListener('click', event => {
     if (!menu.contains(event.target)) toggleMenu(false);
 });
@@ -142,6 +152,8 @@ if (preview) {
         progress.value = example.completed.size;
         checklist.querySelector('#completed').textContent = progress.value + ' / ' + steps.length;
         checklist.querySelector('.dealer-next').textContent = nextStep();
+        preview.querySelector('.task-count').textContent = progress.value + '/' + steps.length;
+        preview.querySelector('.task-target').textContent = example.buyer + ' · ' + nextStep();
     }
 
     function addLine(style, sender, text) {
@@ -232,13 +244,18 @@ if (preview) {
     });
     updateChecklist();
 
-    search.addEventListener('input', () => {
+    function filterBuyers() {
         const query = search.value.trim().toLowerCase();
+        let count = 0;
         choices.forEach(button => {
             button.hidden = !button.textContent.toLowerCase().includes(query);
+            if (!button.hidden) count++;
         });
-        document.querySelector('.buyers [role="status"]').hidden = [...choices].some(button => !button.hidden);
-    });
+        const noun = count === 1 ? t('customer', 'cliente') : t('customers', 'clientes');
+        document.querySelector('.buyers-heading span').textContent = count + ' ' + noun;
+        document.querySelector('.buyers [role="status"]').hidden = count > 0;
+    }
+    search.addEventListener('input', filterBuyers);
 
     // Keep the first message intact for screen readers while animating its visual copy.
     preview.querySelectorAll('.conversation p:first-child').forEach(message => {
@@ -357,6 +374,7 @@ if (preview) {
         }
         const [title, duration, render] = scenes[scene];
         stage.textContent = (scene + 1) + ' / ' + scenes.length + ' · ' + title;
+        preview.style.setProperty('--tour-progress', (scene + 1) / scenes.length);
         render();
         remaining = duration;
         syncTour();
@@ -384,8 +402,7 @@ if (preview) {
             paused = !paused;
         } else {
             search.value = '';
-            choices.forEach(button => button.hidden = false);
-            document.querySelector('.buyers [role="status"]').hidden = true;
+            filterBuyers();
             Object.values(examples).forEach(resetDeal);
             scene = -1;
             remaining = 0;
@@ -393,6 +410,14 @@ if (preview) {
             paused = false;
         }
         syncTour();
+    });
+
+    // Reading the checklist pauses the current scene. Editing it takes over.
+    preview.querySelector('.task-jump').addEventListener('click', () => {
+        if (touring) {
+            paused = true;
+            syncTour();
+        }
     });
 
     function takeOver(event) {

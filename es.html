@@ -26,6 +26,7 @@
     <link rel="alternate" hreflang="en" href="https://salesassist.io/">
     <link rel="alternate" hreflang="es" href="https://salesassist.io/es.html">
     <link rel="icon" href="salesico.png">
+    <link rel="preload" href="assets/drive.webp" as="image" fetchpriority="high">
     <link rel="stylesheet" href="site.css">
     <script defer src="site.js"></script>
 </head>
@@ -76,14 +77,14 @@
             <img src="hiline.png" alt="Hi-Line Auto Group">
             <img src="manly.png" alt="Manly Auto Group">
             <img src="auto.png" alt="Griffin Auto Group">
-            <img src="calgari.png" alt="Callari Auto Group">
+            <img src="assets/calgari.webp" alt="Callari Auto Group">
             <img src="alberic.png" alt="Alberic Auto Group">
         </div>
     </section>
     <section class="wrap section" id="dual-product">
         <div class="label">Cómo funciona</div>
         <h2>Mira a Sally en acción.</h2>
-        <p>Mira cómo Sally da seguimiento a los clientes, verifica una licencia y recibe la solicitud de crédito de un cocomprador. Elige un cliente o una tarea para tomar el control.</p>
+        <p>Sigue a Sally desde el primer mensaje hasta la solicitud de crédito. Elige un cliente o una tarea para tomar el control cuando quieras.</p>
         <div class="demo" id="crm">
             <div class="inbox-bar">
                 <img src="sales.png" width="120" alt="SalesAssist">
@@ -106,10 +107,15 @@
                 <div role="status" hidden>No hay resultados. Prueba con otro nombre.</div>
             </div>
             <div class="preview">
-                <div class="tour-bar" id="walkthrough">
+                <div class="tour-bar" id="walkthrough" tabindex="-1">
                     <span id="tour-stage">Ejemplo de venta</span>
                     <button type="button" id="tour-control">Ver demo</button>
                 </div>
+                <a class="task-jump" href="#dealer-checklist">
+                    <span>Tareas <span class="task-count"></span></span>
+                    <span class="task-target"></span>
+                    <span aria-hidden="true">↓</span>
+                </a>
                 <div class="customer">
                     <div><b id="buyer">Alex Morgan</b><span id="vehicle">SUV plateada · Cliente potencial</span></div>
                     <button class="tools" aria-pressed="false" aria-controls="sample-info" data-field="tools">Herramientas</button>
@@ -154,7 +160,8 @@
                 </div>
                 <div class="sally-mode"><img src="logo.svg" width="24" alt="">Sally se encarga de todo</div>
             </div>
-            <section class="dealer" id="dealer-checklist" aria-labelledby="dealer-heading">
+            <section class="dealer" id="dealer-checklist" tabindex="-1" aria-labelledby="dealer-heading">
+                <a class="chat-jump" href="#walkthrough">↑ Volver al chat</a>
                 <div class="dealer-title">
                     <h3 id="dealer-heading">Tareas del concesionario</h3>
                     <span id="completed"></span>
@@ -199,7 +206,7 @@
     </section>
     <section id="results" class="wrap section">
         <div class="label">Resultados</div>
-        <h2>En el concesionario.</h2>
+        <h2>Más citas y menos tiempo para cerrar ventas.</h2>
         <div class="numbers">
             <div><b>23%</b>Aumento de la conversión</div>
             <div><b>70%</b>Del proceso automatizado</div>
@@ -210,15 +217,15 @@
         <div class="quotes">
             <figure>
                 <blockquote>“SalesAssist nos ha ahorrado horas de trabajo al preparar y tramitar cada venta. Es una gran ventaja.”</blockquote>
-                <figcaption><img src="michael3.png" alt=""><div><b>Mitchell Bennett</b><br>Gerente de negocios, Griffin Automotive Group</div></figcaption>
+                <figcaption><img loading="lazy" decoding="async" src="assets/michael3.webp" alt=""><div><b>Mitchell Bennett</b><br>Gerente de negocios, Griffin Automotive Group</div></figcaption>
             </figure>
             <figure>
                 <blockquote>“Sin SalesAssist, si nos falta un solo documento, el expediente vuelve a ventas. Con SalesAssist completamos la lista en menos de 30 minutos por vehículo. ¿Cuántos autos más podemos vender con el tiempo que ahorramos?”</blockquote>
-                <figcaption><img src="paul.png" alt=""><div><b>Paul Ciardiello</b><br>Gerente general de ventas, Manly Honda</div></figcaption>
+                <figcaption><img loading="lazy" decoding="async" src="assets/paul.webp" alt=""><div><b>Paul Ciardiello</b><br>Gerente general de ventas, Manly Honda</div></figcaption>
             </figure>
             <figure>
                 <blockquote>“Sally es mucho más que un chatbot. Es la integrante más confiable de nuestro BDC. Reactiva a cada cliente que dejó de responder y nos sirve las citas en bandeja de plata. Su seguimiento es incansable.”</blockquote>
-                <figcaption><img src="lisa.png" alt=""><div><b>Lisa Aranda</b><br>Presidenta, Magic GMC</div></figcaption>
+                <figcaption><img loading="lazy" decoding="async" src="assets/lisa.webp" alt=""><div><b>Lisa Aranda</b><br>Presidenta, Magic GMC</div></figcaption>
             </figure>
         </div>
     </section>
@@ -230,13 +237,13 @@
                 <p>SalesAssist sincroniza la información y la actividad de los clientes en ambos sentidos. Tu equipo sigue trabajando con las herramientas que ya conoce.</p>
             </div>
             <ul class="partners">
-                <li><img src="vinsolutions_logo.jpeg" alt="">VinSolutions</li>
-                <li><img src="elead.png" alt="">Elead</li>
-                <li><img src="DriveCentric.png" alt="">DriveCentric</li>
-                <li><img src="dealersocket.png" alt="">DealerSocket</li>
-                <li><img src="vAuto.jpg" alt="">vAuto</li>
-                <li><img src="700credit.png" alt="">700Credit</li>
-                <li><img src="offerlogix_logo.jpeg" alt="">Offerlogix</li>
+                <li><img loading="lazy" src="vinsolutions_logo.jpeg" alt="">VinSolutions</li>
+                <li><img loading="lazy" src="elead.png" alt="">Elead</li>
+                <li><img loading="lazy" src="DriveCentric.png" alt="">DriveCentric</li>
+                <li><img loading="lazy" src="dealersocket.png" alt="">DealerSocket</li>
+                <li><img loading="lazy" src="vAuto.jpg" alt="">vAuto</li>
+                <li><img loading="lazy" src="700credit.png" alt="">700Credit</li>
+                <li><img loading="lazy" src="offerlogix_logo.jpeg" alt="">Offerlogix</li>
             </ul>
         </div>
     </section>
